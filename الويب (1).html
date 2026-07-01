@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ismo Craft – تصميم يلفت الأنظار</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080B14;
+    --surface: #0F1626;
+    --card: #141D30;
+    --purple: #7C3AED;
+    --purple-light: #A78BFA;
+    --cyan: #06B6D4;
+    --white: #F0F4FF;
+    --muted: #64748B;
+    --border: #1E2D45;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 6%;
+    background: rgba(8,11,20,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem; font-weight: 700;
+    background: linear-gradient(135deg, var(--purple-light), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.5px;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.95rem; font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--purple); color: #fff; padding: 9px 22px;
+    border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 0.9rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: #6D28D9; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 120px 6% 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 30% 40%, rgba(124,58,237,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 75% 65%, rgba(6,182,212,0.12) 0%, transparent 70%);
+    animation: pulse 6s ease-in-out infinite alternate;
+  }
+  @keyframes pulse {
+    from { opacity: 0.7; }
+    to   { opacity: 1; }
+  }
+  .hero-badge {
+    position: relative; z-index: 1;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.35);
+    padding: 6px 18px; border-radius: 99px;
+    font-size: 0.85rem; color: var(--purple-light); font-weight: 600;
+    margin-bottom: 28px;
+  }
+  .badge-dot {
+    width: 7px; height: 7px; background: var(--cyan);
+    border-radius: 50%; animation: blink 1.5s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    position: relative; z-index: 1;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 900; line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--purple-light) 0%, var(--cyan) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    position: relative; z-index: 1;
+    max-width: 520px; font-size: 1.1rem; color: var(--muted);
+    line-height: 1.8; margin-bottom: 40px;
+  }
+  .hero-btns {
+    position: relative; z-index: 1;
+    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--purple), #5B21B6);
+    color: #fff; padding: 14px 32px; border-radius: 10px;
+    text-decoration: none; font-weight: 700; font-size: 1rem;
+    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(124,58,237,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(124,58,237,0.5); }
+  .btn-secondary {
+    border: 1px solid var(--border); color: var(--white);
+    padding: 14px 32px; border-radius: 10px;
+    text-decoration: none; font-weight: 700; font-size: 1rem;
+    background: rgba(255,255,255,0.04);
+    transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.09); }
+
+  /* ── TOOLS STRIP ── */
+  .tools-strip {
+    display: flex; justify-content: center; align-items: center;
+    gap: 12px; flex-wrap: wrap;
+    padding: 32px 6%;
+    border-top: 1px solid var(--border);
+  }
+  .tools-label { color: var(--muted); font-size: 0.85rem; font-weight: 600; margin-left: 8px; }
+  .tool-badge {
+    display: flex; align-items: center; gap: 7px;
+    background: var(--card); border: 1px solid var(--border);
+    padding: 8px 16px; border-radius: 8px;
+    font-size: 0.85rem; font-weight: 700; color: var(--white);
+  }
+  .tool-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .td-canva { background: #00C4CC; }
+  .td-capcut { background: #FE2C55; }
+  .td-gimp { background: #F5A623; }
+
+  /* ── SECTIONS ── */
+  section { padding: 90px 6%; }
+  .section-label {
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 2px;
+    color: var(--purple-light); text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 900; margin-bottom: 16px; line-height: 1.2;
+  }
+  .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.8; max-width: 480px; }
+
+  /* ── SERVICES ── */
+  #services { background: var(--surface); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px; margin-top: 48px;
+  }
+  .service-card {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 32px 28px; border-radius: 14px;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .service-card:hover { transform: translateY(-4px); border-color: var(--purple); }
+  .service-icon {
+    width: 52px; height: 52px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 20px;
+  }
+  .ic-purple { background: rgba(124,58,237,0.15); }
+  .ic-cyan   { background: rgba(6,182,212,0.15); }
+  .ic-amber  { background: rgba(245,166,35,0.15); }
+  .ic-green  { background: rgba(34,197,94,0.15); }
+  .service-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+  .service-card p  { color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
+
+  /* ── PORTFOLIO ── */
+  .portfolio-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px; margin-top: 48px;
+  }
+  .port-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 10px; color: var(--muted);
+    font-size: 0.9rem; cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+  }
+  .port-card:hover { border-color: var(--purple); transform: scale(1.02); }
+  .port-card-emoji { font-size: 2rem; }
+  .port-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(7,5,20,0.85) 0%, transparent 60%);
+    opacity: 0; transition: opacity 0.2s;
+    display: flex; align-items: flex-end; padding: 16px;
+    font-weight: 600; font-size: 0.85rem; color: var(--white);
+  }
+  .port-card:hover .port-overlay { opacity: 1; }
+  .port-coming { background: linear-gradient(135deg, rgba(124,58,237,0.08), rgba(6,182,212,0.08)); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--surface); text-align: center; }
+  .contact-box {
+    max-width: 500px; margin: 48px auto 0;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 18px; padding: 40px 36px;
+  }
+  .contact-box p { color: var(--muted); margin-bottom: 28px; line-height: 1.8; }
+  .contact-links { display: flex; flex-direction: column; gap: 12px; }
+  .contact-link {
+    display: flex; align-items: center; gap: 12px;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    padding: 14px 20px; border-radius: 10px;
+    text-decoration: none; color: var(--white); font-weight: 600;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover { border-color: var(--purple); background: rgba(124,58,237,0.08); }
+  .contact-link-icon { font-size: 1.2rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 28px 6%;
+    border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.85rem;
+  }
+  footer span {
+    background: linear-gradient(135deg, var(--purple-light), var(--cyan));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-weight: 700;
+  }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hero h1 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Ismo Craft</div>
+  <ul class="nav-links">
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#portfolio">الأعمال</a></li>
+    <li><a href="#contact">تواصل</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">اطلب تصميماً</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge"><span class="badge-dot"></span> متاحٌ الآن للعمل</div>
+  <h1>تصاميمٌ تجعل<br><span>مشروعك يتألّق</span></h1>
+  <p>أنا إسماعيل، مصمّم فيديوهات وصور. أُساعدك على بناء هويّة بصريّة احترافيّة تجذب عملاءك وتُميّزك عن المنافسين.</p>
+  <div class="hero-btns">
+    <a href="#portfolio" class="btn-primary">استعرض أعمالي</a>
+    <a href="#contact" class="btn-secondary">تواصل معي</a>
+  </div>
+</section>
+
+<!-- TOOLS STRIP -->
+<div class="tools-strip">
+  <span class="tools-label">أدوات التصميم:</span>
+  <div class="tool-badge"><span class="tool-dot td-canva"></span> Canva</div>
+  <div class="tool-badge"><span class="tool-dot td-capcut"></span> CapCut</div>
+  <div class="tool-badge"><span class="tool-dot td-gimp"></span> GIMP</div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">ما الذي أُقدّمه</div>
+  <div class="section-title">خدماتي</div>
+  <p class="section-sub">كلّ تصميم يُصنَع بعناية فائقة ليناسب هويّتك ويصل إلى جمهورك المستهدف.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon ic-purple">🎬</div>
+      <h3>مونتاج الفيديوهات</h3>
+      <p>فيديوهات قصيرة احترافيّة لمنصّات التواصل الاجتماعي، مع انتقالات سلسة وموسيقى ملائمة.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon ic-cyan">🎨</div>
+      <h3>تصميم الملصقات الإعلانية</h3>
+      <p>منشورات إعلانية ولافتات وبطاقات دعوة تعكس هويّة مشروعك بأفضل صورة.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon ic-amber">🖼️</div>
+      <h3>تعديل الصور ومعالجتها</h3>
+      <p>تحسين الصور وتصحيح الألوان وإزالة الخلفيات والدمج الاحترافي بدقة عالية.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon ic-green">🌐</div>
+      <h3>إنشاء المواقع الإلكترونية</h3>
+      <p>تصميم وبرمجة مواقع ويب احترافيّة وسريعة الاستجابة تعكس هويّة مشروعك وتُبرز خدماتك بأفضل شكل.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-label">معرض الأعمال</div>
+  <div class="section-title">نماذج من أعمالي</div>
+  <p class="section-sub">ستجد هنا قريباً نماذج من مشاريعي — ترقّبوا الجديد!</p>
+  <div class="portfolio-grid">
+    <div class="port-card port-coming">
+      <div class="port-card-emoji">🎬</div>
+      <span>فيديو إعلاني</span>
+      <div class="port-overlay">قادمٌ قريباً</div>
+    </div>
+    <div class="port-card port-coming">
+      <div class="port-card-emoji">🎨</div>
+      <span>ملصق إعلاني</span>
+      <div class="port-overlay">قادمٌ قريباً</div>
+    </div>
+    <div class="port-card port-coming">
+      <div class="port-card-emoji">🖼️</div>
+      <span>معالجة صورة</span>
+      <div class="port-overlay">قادمٌ قريباً</div>
+    </div>
+    <div class="port-card port-coming">
+      <div class="port-card-emoji">✨</div>
+      <span>هويّة بصريّة</span>
+      <div class="port-overlay">قادمٌ قريباً</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">تواصل معي</div>
+  <div class="section-title">هل أنت مستعدٌّ للبدء؟</div>
+  <div class="contact-box">
+    <p>أرسل إليّ تفاصيل مشروعك وسأردّ عليك في أقرب وقت ممكن بسعر مناسب وتسليم إلكتروني سريع.</p>
+    <div class="contact-links">
+      <a href="mailto:ismail1benhamza@gmail.com" class="contact-link" target="_blank">
+        <span class="contact-link-icon">✉️</span>
+        ismail1benhamza@gmail.com
+      </a>
+      <a href="https://wa.me/218945717639" class="contact-link" target="_blank">
+        <span class="contact-link-icon">💬</span>
+        واتساب – تواصل مباشر
+      </a>
+      <a href="https://facebook.com/ismocraft.ly" class="contact-link" target="_blank">
+        <span class="contact-link-icon">📘</span>
+        صفحة الفيسبوك
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  صُمّم بـ ❤️ بواسطة <span>إسماعيل – Ismo Craft</span> &copy; 2026
+</footer>
+
+</body>
+</html>
